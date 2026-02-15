@@ -29,7 +29,7 @@ void DragFileItems(const std::vector<base::FilePath>& files,
   // Set up our OLE machinery.
   auto data = std::make_unique<ui::OSExchangeData>();
 
-  button_drag_utils::SetDragImage(GURL(), files[0].LossyDisplayName(),
+  button_drag_utils::SetDragImage(GURL(), base::UTF8ToUTF16(files[0].BaseName().value()),
                                   icon.AsImageSkia(), nullptr, data.get());
 
   std::vector<ui::FileInfo> file_infos;
